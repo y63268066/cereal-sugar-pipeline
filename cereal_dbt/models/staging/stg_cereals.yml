@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: stg_cereals
+    description: >
+      Cleaned cereal products, one row per barcode. Built from the raw JSON in
+      RAW.CEREAL_PRODUCTS. Values that are missing or out of range are left
+      null instead of being filled in.
+    columns:
+      - name: barcode
+        description: Product barcode (Open Food Facts "code"). Primary key.
+        data_tests:
+          - unique
+          - not_null
+      - name: product_name
+        description: Product name as entered on Open Food Facts.
+      - name: brand
+        description: >
+          Cleaned brand. First brand in the list, mapped through the
+          brand_aliases seed, otherwise trimmed and title-cased.
+      - name: brand_raw
+        description: First brand exactly as it appears in the source, kept for debugging.
+      - name: nutriscore_grade
+        description: Nutri-Score A (best) to E (worst). Null when unknown or not applicable.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['A', 'B', 'C', 'D', 'E']
+      - name: nova_group
+        description: NOVA processing group 1 to 4. Group 4 means ultra-processed.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4]
+                quote: false
+      - name: is_ultra_processed
+        description: True when nova_group = 4. Null when NOVA group is unknown.
+      - name: sugar_100g
+        description: Grams of sugar per 100 g. Null when missing.
+        data_tests:
+          - value_between:
+              arguments:
+                min_value: 0
+                max_value: 100
+      - name: energy_kcal_100g
+        description: Calories per 100 g.
+      - name: fiber_100g
+        description: Grams of fiber per 100 g.
+      - name: off_last_modified_at
+        description: When the product page was last edited on Open Food Facts.
+      - name: extracted_at
+        description: When the API call that returned this product ran.
+      - name: loaded_at
+        description: When the row was loaded into Snowflake.

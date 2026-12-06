@@ -1,0 +1,9 @@
+# Pipeline: extract, load, dbt, Streamlit (one virtual env, .venv)
+requests>=2.31
+python-dotenv>=1.0
+snowflake-connector-python[pandas]>=3.12
+dbt-core>=1.11,<1.13
+dbt-snowflake>=1.11,<1.13
+streamlit>=1.50,<2
+altair>=5
+pandas>=2.1

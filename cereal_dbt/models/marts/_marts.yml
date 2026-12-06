@@ -1,0 +1,96 @@
+version: 2
+
+models:
+  - name: fct_brand_sugar
+    description: >
+      Sugar and processing summary per brand. Only brands with at least 3
+      products are kept (dbt var min_products_per_brand). Averages use only
+      products that have a sugar value; products_with_sugar shows how many.
+    columns:
+      - name: brand
+        description: Cleaned brand name from stg_cereals. Primary key.
+        data_tests:
+          - unique
+          - not_null
+      - name: product_count
+        description: Number of products for the brand.
+        data_tests:
+          - not_null
+          - value_between:
+              arguments:
+                min_value: 1
+                max_value: 100000
+      - name: products_with_sugar
+        description: Products that have a sugar value. The averages are based on this many.
+      - name: avg_sugar_100g
+        description: Mean grams of sugar per 100 g.
+        data_tests:
+          - value_between:
+              arguments:
+                min_value: 0
+                max_value: 100
+      - name: median_sugar_100g
+        description: Median grams of sugar per 100 g.
+      - name: min_sugar_100g
+        description: Lowest sugar value among the brand's products.
+      - name: max_sugar_100g
+        description: Highest sugar value among the brand's products.
+      - name: products_with_nova
+        description: Products with a known NOVA group.
+      - name: ultra_processed_count
+        description: Products in NOVA group 4.
+      - name: pct_ultra_processed
+        description: ultra_processed_count / products_with_nova (0 to 1).
+        data_tests:
+          - value_between:
+              arguments:
+                min_value: 0
+                max_value: 1
+      - name: most_common_grade
+        description: Most frequent Nutri-Score grade for the brand.
+
+  - name: fct_sugar_by_grade
+    description: >
+      Sugar and processing summary per Nutri-Score grade. Used to check
+      whether a better grade actually means less sugar.
+    columns:
+      - name: nutriscore_grade
+        description: Nutri-Score grade A to E. Primary key.
+        data_tests:
+          - unique
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['A', 'B', 'C', 'D', 'E']
+      - name: product_count
+        description: Number of products with this grade.
+        data_tests:
+          - not_null
+          - value_between:
+              arguments:
+                min_value: 1
+                max_value: 100000
+      - name: products_with_sugar
+        description: Products that have a sugar value.
+      - name: avg_sugar_100g
+        description: Mean grams of sugar per 100 g.
+        data_tests:
+          - value_between:
+              arguments:
+                min_value: 0
+                max_value: 100
+      - name: median_sugar_100g
+        description: Median grams of sugar per 100 g.
+      - name: avg_fiber_100g
+        description: Mean grams of fiber per 100 g. Fiber pulls the Nutri-Score up, which helps explain grades.
+      - name: products_with_nova
+        description: Products with a known NOVA group.
+      - name: ultra_processed_count
+        description: Products in NOVA group 4.
+      - name: pct_ultra_processed
+        description: Share of products with a known NOVA group that are ultra-processed (0 to 1).
+        data_tests:
+          - value_between:
+              arguments:
+                min_value: 0
+                max_value: 1

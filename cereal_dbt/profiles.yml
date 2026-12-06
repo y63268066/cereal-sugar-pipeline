@@ -1,0 +1,32 @@
+# Credentials come from environment variables (see .env.example), so this file
+# is safe to commit. Run dbt from inside cereal_dbt/ with --profiles-dir .
+#
+# Two targets:
+#   dev       key-pair login (default, recommended)
+#   password  user + password, for accounts where that still works
+# Pick one with DBT_TARGET in .env or --target on the command line.
+cereal_dbt:
+  target: "{{ env_var('DBT_TARGET', 'dev') }}"
+  outputs:
+    dev:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      private_key_path: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PATH', '') }}"
+      private_key_passphrase: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PASSPHRASE', '') }}"
+      role: "{{ env_var('SNOWFLAKE_ROLE', 'CEREAL_ROLE') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE', 'CEREAL_WH') }}"
+      database: "{{ env_var('SNOWFLAKE_DATABASE', 'CEREAL_DB') }}"
+      schema: marts
+      threads: 4
+
+    password:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD', '') }}"
+      role: "{{ env_var('SNOWFLAKE_ROLE', 'CEREAL_ROLE') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE', 'CEREAL_WH') }}"
+      database: "{{ env_var('SNOWFLAKE_DATABASE', 'CEREAL_DB') }}"
+      schema: marts
+      threads: 4

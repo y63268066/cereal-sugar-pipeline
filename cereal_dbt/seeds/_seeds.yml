@@ -1,0 +1,18 @@
+version: 2
+
+seeds:
+  - name: brand_aliases
+    description: >
+      Hand-made lookup that merges spellings of the same brand
+      (e.g. "Nature's Path Organic" -> "Nature's Path", "Cheerios" -> "General Mills").
+      raw_brand is lower case and matched against lower(brand_raw).
+    columns:
+      - name: raw_brand
+        description: Lower-case brand text as it appears in the source.
+        data_tests:
+          - unique
+          - not_null
+      - name: canonical_brand
+        description: Brand name used in the marts.
+        data_tests:
+          - not_null

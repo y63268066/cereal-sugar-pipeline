@@ -1,0 +1,2 @@
+# Airflow goes in its own virtual env (airflow_venv) to avoid dependency clashes with dbt.
+apache-airflow>=3.0,<4

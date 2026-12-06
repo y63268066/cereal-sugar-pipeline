@@ -1,0 +1,29 @@
+name: cereal_dbt
+version: "1.0.0"
+config-version: 2
+
+profile: cereal_dbt
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  cereal_dbt:
+    staging:
+      +schema: staging
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table
+
+seeds:
+  cereal_dbt:
+    +schema: staging
+    brand_aliases:
+      +column_types:
+        raw_brand: varchar
+        canonical_brand: varchar

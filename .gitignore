@@ -1,0 +1,30 @@
+# secrets
+.env
+*.p8
+*.pem
+rsa_key*
+
+# python
+.venv/
+airflow_venv/
+__pycache__/
+*.pyc
+
+# data produced by the pipeline (re-created on every run)
+data/raw/
+data/staged/
+
+# dbt
+cereal_dbt/target/
+cereal_dbt/dbt_packages/
+cereal_dbt/logs/
+cereal_dbt/.user.yml
+logs/
+
+# airflow
+airflow_home/
+
+# os / editors
+.DS_Store
+.vscode/
+.idea/
